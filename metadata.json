@@ -1,0 +1,6 @@
+{
+  "name": "PETROPLUS - Carburants Marrakech",
+  "description": "Transport et distribution de carburants à Marrakech et région depuis 2021. Flotte de citernes 2T, 6T, 15T et 33T pour hôtels, usines, B2B et livraison directe.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
