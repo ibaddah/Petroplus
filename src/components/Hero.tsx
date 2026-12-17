@@ -36,8 +36,8 @@ export const Hero: React.FC = () => {
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
               Livraison certifiée en <strong className="font-semibold text-slate-900">Gasoil 10</strong>,{' '}
               <strong className="font-semibold text-slate-900">Sans Plomb</strong> et{' '}
-              <strong className="font-semibold text-slate-900">Fioul</strong> — de 2 400 L en zone
-              urbaine à 40 000 L en grand vrac.
+              <strong className="font-semibold text-slate-900">Fioul</strong> — de 2 000 L en zone
+              urbaine à 33 000 L en grand vrac.
             </p>
 
             {/* Primary Actions */}
@@ -101,7 +101,7 @@ export const Hero: React.FC = () => {
                   Proximité · Accès Étroits
                 </div>
                 <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 tabular-nums">
-                  Citerne 2T · 2 400 L
+                  Citerne 2T · 2 000 L
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">
                   Villas, établissements &amp; accès étroits

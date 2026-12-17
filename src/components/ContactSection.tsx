@@ -8,17 +8,17 @@ export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [fuelType, setFuelType] = useState('Gasoil 10');
-  const [volume, setVolume] = useState('2T (≈ 2 400 L)');
+  const [volume, setVolume] = useState('2T (2 000 L)');
   const [location, setLocation] = useState('');
   const [message, setMessage] = useState('');
   const [emailCopied, setEmailCopied] = useState(false);
 
   const fuelOptions = ['Gasoil 10', 'Sans Plomb 95', 'Fioul'];
   const volumeOptions = [
-    '2T (≈ 2 400 L)',
-    '6T (≈ 7 200 L)',
-    '15T (≈ 18 000 L)',
-    '33T (≈ 40 000 L)',
+    '2T (2 000 L)',
+    '6T (6 000 L)',
+    '15T (15 000 L)',
+    '33T (33 000 L)',
   ];
 
   const buildOrderSummary = () =>
