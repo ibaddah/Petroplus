@@ -1,139 +1,53 @@
-import React, { useState } from 'react';
-import { Building2, Factory, HardHat, Truck, Home, Zap, Fuel, CheckCircle2, MapPin, ShieldCheck } from 'lucide-react';
+import React from 'react';
 import { SECTORS_DATA } from '../data/petroplusData';
 
 export const SectorsSection: React.FC = () => {
-  const [selectedSectorId, setSelectedSectorId] = useState<string>(SECTORS_DATA[0].id);
-
-  const activeSector = SECTORS_DATA.find((s) => s.id === selectedSectorId) || SECTORS_DATA[0];
-
-  const getSectorIcon = (iconName: string, className = "w-5 h-5") => {
-    switch (iconName) {
-      case 'Fuel':
-        return <Fuel className={className} />;
-      case 'Building2':
-        return <Building2 className={className} />;
-      case 'Factory':
-        return <Factory className={className} />;
-      case 'HardHat':
-        return <HardHat className={className} />;
-      case 'Truck':
-        return <Truck className={className} />;
-      case 'Home':
-        return <Home className={className} />;
-      case 'Zap':
-        return <Zap className={className} />;
-      default:
-        return <Truck className={className} />;
-    }
-  };
-
   return (
-    <section id="secteurs" className="py-14 lg:py-20 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2 border border-amber-200">
-            Secteurs d'Intervention
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
-            Cliquez sur un secteur pour afficher les détails
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
-            Solutions adaptées pour chaque activité, des stations-service aux résidences privées.
-          </p>
-        </div>
-
-        {/* Interactive Sector Buttons Row (6 Sectors) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 max-w-5xl mx-auto mb-8">
-          {SECTORS_DATA.map((sector) => {
-            const isSelected = selectedSectorId === sector.id;
-
-            return (
-              <button
-                key={sector.id}
-                type="button"
-                onClick={() => setSelectedSectorId(sector.id)}
-                className={`p-3 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-200 border ${
-                  isSelected
-                    ? 'bg-slate-950 text-white border-amber-500 shadow-md ring-2 ring-amber-500/20'
-                    : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
-                }`}
-              >
-                <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center mb-1.5 ${
-                    isSelected
-                      ? 'bg-amber-400 text-slate-950 font-bold'
-                      : 'bg-white text-slate-600 border border-slate-200'
-                  }`}
-                >
-                  {getSectorIcon(sector.icon, "w-4 h-4")}
-                </div>
-
-                <span className="text-xs font-bold leading-tight">
-                  {sector.shortLabel}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Detailed Reveal Card for Active Sector (Concise & Informative, No duplicate buttons) */}
-        <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto">
-          
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-slate-950 text-amber-400 flex items-center justify-center shrink-0">
-                {getSectorIcon(activeSector.icon, "w-5 h-5")}
-              </div>
-              <div>
-                <h3 className="text-xl font-black text-slate-950">
-                  {activeSector.title}
-                </h3>
-                <p className="text-xs font-semibold text-amber-700 flex items-center gap-1 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5" />
-                  {activeSector.coverageNote}
-                </p>
-              </div>
-            </div>
-
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-slate-800 text-xs font-semibold border border-slate-200 self-start sm:self-auto">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              {activeSector.badge}
-            </div>
-          </div>
-
-          {/* Description */}
-          <div className="py-4 space-y-4">
-            <p className="text-sm text-slate-700 leading-relaxed">
-              {activeSector.description}
+    <section id="secteurs" className="py-6 lg:py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+              Secteurs d&apos;Activité
             </p>
-
-            {/* Concise Benefits */}
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                Points clés du service :
-              </div>
-              {activeSector.keyBenefits.map((benefit, idx) => (
-                <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>{benefit}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Recommended Citerne Pill */}
-            <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-slate-200 text-xs">
-              <span className="text-slate-500 font-medium">Gabarit recommandé :</span>
-              <span className="font-bold text-slate-900 bg-slate-100 px-2.5 py-0.5 rounded-lg">
-                {activeSector.recommendedTruck}
-              </span>
-            </div>
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-[-0.025em] mt-1">
+              Des solutions par métier
+            </h2>
           </div>
-
         </div>
 
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {SECTORS_DATA.map((sector) => (
+            <article
+              key={sector.id}
+              className="group rounded-3xl bg-white border border-slate-200/75 overflow-hidden flex flex-col justify-between hover:border-slate-300 hover:shadow-[0_14px_34px_-22px_rgba(15,23,42,0.14)] transition-all"
+            >
+              <div>
+                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={sector.image}
+                    alt={sector.title}
+                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="p-6 space-y-2">
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                    <span className="text-amber-700">{sector.recommendedTruck}</span>
+                    <span className="text-slate-400">{sector.badge}</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900">{sector.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{sector.description}</p>
+                </div>
+              </div>
+
+              <div className="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-500">
+                {sector.coverageNote}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

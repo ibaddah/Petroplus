@@ -6,6 +6,5 @@ export function getWhatsAppUrl(text: string): string {
 
 export function getDirectMailtoUrl(subject: string, bodyText: string): string {
   const to = COMPANY_INFO.emails.contact;
-  const cc = COMPANY_INFO.emails.directUser;
-  return `mailto:${to}?cc=${encodeURIComponent(cc)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
 }

@@ -1,113 +1,141 @@
-import React from 'react';
-import { Truck, Check, MapPin, Globe } from 'lucide-react';
+import React, { useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { FLEET_DATA } from '../data/petroplusData';
+import { getWhatsAppUrl } from '../utils/communication';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const FleetSection: React.FC = () => {
-  return (
-    <section id="flotte" className="py-14 lg:py-20 bg-slate-50/70 border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold uppercase tracking-wider mb-2">
-            <Truck className="w-3.5 h-3.5 text-amber-600" />
-            Parc de Véhicules
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
-            Notre Flotte de Citernes
-          </h2>
-          <p className="mt-2 text-sm sm:text-base text-slate-600">
-            Véhicules équipés de compteurs volumétriques étalonnés et flexibles de 40 mètres.
-          </p>
+  const [selectedId, setSelectedId] = useState<string>(FLEET_DATA[0].id);
+  const activeTruck = FLEET_DATA.find((t) => t.id === selectedId) || FLEET_DATA[0];
 
-          {/* Geographic coverage rule */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 mt-4 text-xs">
-            <span className="font-semibold text-amber-800 bg-amber-50 px-3 py-1 rounded-full border border-amber-200 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-amber-600" />
-              Citerne 2T : Active à Marrakech
-            </span>
-            <span className="font-semibold text-slate-800 bg-white px-3 py-1 rounded-full border border-slate-200 flex items-center gap-1.5">
-              <Globe className="w-3.5 h-3.5 text-emerald-600" />
-              Citernes 6T, 15T & 33T : Dans tout le Maroc
-            </span>
+  const truckWaUrl = getWhatsAppUrl(
+    `Bonjour PETROPLUS, je souhaite commander une livraison avec la ${activeTruck.name} (${activeTruck.capacityLitres}).`
+  );
+
+  return (
+    <section id="flotte" className="py-6 lg:py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        {/* Header + Segmented Selector */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+              Flotte de Citernes
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-[-0.025em]">
+              Choisissez le gabarit adapté
+            </h2>
+          </div>
+
+          <div className="inline-flex p-1.5 rounded-2xl bg-slate-200/70 self-start md:self-auto overflow-x-auto max-w-full">
+            {FLEET_DATA.map((truck) => {
+              const isSelected = truck.id === selectedId;
+              return (
+                <button
+                  key={truck.id}
+                  type="button"
+                  onClick={() => setSelectedId(truck.id)}
+                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
+                    isSelected ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="activeFleetTab"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-xl bg-white shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10 tabular-nums">{truck.tonnage}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* 4 Cards Grid - Full Photos & Descriptions directly visible without clicking */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {FLEET_DATA.map((truck) => {
-            const is2T = truck.id === '2t';
+        {/* Main Interactive Fleet Showcase Card */}
+        <div className="rounded-[28px] bg-white border border-slate-200/75 p-4 sm:p-6 shadow-[0_18px_45px_-28px_rgba(15,23,42,0.14)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div className="lg:col-span-7">
+              <div className="aspect-video w-full overflow-hidden rounded-[20px] bg-slate-100">
+                <img
+                  key={activeTruck.id}
+                  src={activeTruck.image}
+                  alt={activeTruck.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
 
-            return (
-              <div
-                key={truck.id}
-                className="rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
-              >
-                {/* Photo with Plate Blurred */}
-                <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
+            <div className="lg:col-span-5 space-y-5 px-2 sm:px-0">
+              <div className="flex items-center justify-between text-xs font-semibold">
+                <span className="text-amber-700">{activeTruck.coverageZone}</span>
+                <span className="text-slate-500 tabular-nums">{activeTruck.capacityLitres}</span>
+              </div>
+
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">
+                  {activeTruck.name}
+                </h3>
+                <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+                  {activeTruck.idealFor}
+                </p>
+              </div>
+
+              <div className="space-y-2.5 pt-2 border-t border-slate-100">
+                {activeTruck.equipment.slice(0, 3).map((item) => (
+                  <div key={item} className="flex items-center gap-2.5 text-sm text-slate-700">
+                    <Check className="w-4 h-4 text-[#16a34a] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-2">
+                <a
+                  href={truckWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>Commander ({activeTruck.tonnage})</span>
+                  <ArrowUpRight className="w-4 h-4 opacity-80" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Thumbnail Quick Switcher */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-slate-100">
+            {FLEET_DATA.map((truck) => {
+              const isSelected = truck.id === selectedId;
+              return (
+                <button
+                  key={truck.id}
+                  type="button"
+                  onClick={() => setSelectedId(truck.id)}
+                  className={`flex items-center gap-3 p-2.5 rounded-2xl text-left transition-all border ${
+                    isSelected
+                      ? 'bg-slate-50 border-slate-300'
+                      : 'bg-white border-transparent hover:bg-slate-50/70'
+                  }`}
+                >
                   <img
                     src={truck.image}
                     alt={truck.name}
-                    className="w-full h-full object-cover"
+                    className="w-16 h-9 rounded-lg object-cover shrink-0 bg-slate-100"
                     loading="lazy"
                   />
-                  
-                  {/* Tonnage Badge */}
-                  <div className="absolute top-3 left-3 bg-slate-950/90 text-white text-xs font-black px-2.5 py-1 rounded-xl shadow-xs">
-                    {truck.tonnage}
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold text-slate-900 truncate">{truck.tonnage}</div>
+                    <div className="text-[11px] text-slate-500 truncate">{truck.coverageZone}</div>
                   </div>
-
-                  {/* Coverage Tag */}
-                  <div className={`absolute top-3 right-3 text-[10px] font-bold px-2.5 py-0.5 rounded-lg shadow-xs ${
-                    is2T
-                      ? 'bg-amber-400 text-slate-950'
-                      : 'bg-emerald-600 text-white'
-                  }`}>
-                    {truck.coverageZone}
-                  </div>
-                </div>
-
-                {/* Direct Details & Description (No click required) */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-lg font-black text-slate-950">
-                      {truck.name}
-                    </h3>
-
-                    <div className="text-xs font-extrabold text-amber-600 mb-2">
-                      Capacité : {truck.capacityLitres}
-                    </div>
-
-                    <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                      {truck.idealFor}
-                    </p>
-
-                    <div className="text-[11px] text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100 mb-3">
-                      <span className="font-bold text-slate-900">Gabarit : </span>
-                      {truck.dimensions}
-                    </div>
-                  </div>
-
-                  {/* Complete Equipment List */}
-                  <div className="pt-3 border-t border-slate-100 space-y-1.5">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                      Équipements :
-                    </div>
-                    {truck.equipment.map((eq, idx) => (
-                      <div key={idx} className="flex items-start gap-1.5 text-[11px] text-slate-700">
-                        <Check className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{eq}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                </div>
-
-              </div>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
-
       </div>
     </section>
   );

@@ -1,254 +1,288 @@
 import React, { useState } from 'react';
-import { MessageSquare, Mail, Phone, Send, MapPin, ExternalLink, Clock, Copy, CheckCheck, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, Copy, CheckCheck, ExternalLink, Send } from 'lucide-react';
 import { COMPANY_INFO } from '../data/petroplusData';
 import { getWhatsAppUrl, getDirectMailtoUrl } from '../utils/communication';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
+  const [fuelType, setFuelType] = useState('Gasoil 10');
+  const [volume, setVolume] = useState('2T (≈ 2 400 L)');
+  const [location, setLocation] = useState('');
   const [message, setMessage] = useState('');
   const [emailCopied, setEmailCopied] = useState(false);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  const defaultWaUrl = getWhatsAppUrl(
-    "Bonjour PETROPLUS, je souhaite planifier une livraison de carburant à Marrakech / Maroc."
-  );
+  const fuelOptions = ['Gasoil 10', 'Sans Plomb 95', 'Fioul'];
+  const volumeOptions = [
+    '2T (≈ 2 400 L)',
+    '6T (≈ 7 200 L)',
+    '15T (≈ 18 000 L)',
+    '33T (≈ 40 000 L)',
+  ];
+
+  const buildOrderSummary = () =>
+    [
+      `Produit : ${fuelType}`,
+      `Volume / Citerne : ${volume}`,
+      `Lieu de livraison : ${location || 'Non précisé'}`,
+      `Nom / Société : ${name || 'Client'}`,
+      `Téléphone : ${phone || 'Non précisé'}`,
+      message ? `Détails : ${message}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
 
   const handleSendEmail = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailto = getDirectMailtoUrl(
-      `Demande de livraison - ${name || 'Client'}`,
-      `Bonjour PETROPLUS,\n\nNom : ${name}\nTéléphone : ${phone}\nEmail : ${email}\n\nMessage / Détails de livraison :\n${message}\n\nEnvoyé depuis le site web PETROPLUS.`
+    window.location.href = getDirectMailtoUrl(
+      `Commande ${fuelType} - ${name || 'Client'}`,
+      `Bonjour PETROPLUS,\n\n${buildOrderSummary()}\n`
     );
-    window.location.href = mailto;
-    setStatusMessage('Votre logiciel de messagerie a été ouvert avec votre demande.');
+  };
+
+  const handleSendWhatsApp = () => {
+    const waText = `Bonjour PETROPLUS, je souhaite commander :\n\n${buildOrderSummary()}`;
+    window.open(getWhatsAppUrl(waText), '_blank', 'noopener,noreferrer');
   };
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(COMPANY_INFO.emails.contact);
     setEmailCopied(true);
-    setTimeout(() => setEmailCopied(false), 2500);
+    setTimeout(() => setEmailCopied(false), 2000);
   };
 
   return (
-    <section id="contact" className="py-14 lg:py-20 bg-white border-b border-slate-200">
+    <section id="contact" className="py-6 lg:py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-2 border border-emerald-200">
-            <MessageSquare className="w-3.5 h-3.5 text-emerald-600" />
-            Contact Direct
-          </div>
-          <h2 className="text-3xl font-extrabold text-slate-950 tracking-tight">
-            Envoyez-nous un WhatsApp ou un Email
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Échangez directement avec notre cellule de distribution pour un devis immédiat ou une intervention programmée.
-          </p>
-        </div>
+        <div className="rounded-[32px] bg-white border border-slate-200/75 p-6 sm:p-10 lg:p-12 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.12)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left Direct Channels */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+                  Contact &amp; Dispatch
+                </p>
+                <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-[-0.025em]">
+                  Commander une livraison
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  Réponse rapide par WhatsApp, appel direct ou email.
+                </p>
+              </div>
 
-        {/* 2-Column Direct Contact Hub */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto mb-12 items-start">
-          
-          {/* Left: Quick Actions (WhatsApp & Phone) */}
-          <div className="lg:col-span-5 space-y-4">
-            
-            {/* WhatsApp Direct Card */}
-            <div className="bg-emerald-50/70 border border-emerald-200 rounded-3xl p-6 space-y-4 shadow-2xs">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-bold">
-                  <MessageSquare className="w-5 h-5" />
+              <div className="space-y-2.5">
+                <a
+                  href={getWhatsAppUrl('Bonjour PETROPLUS, je souhaite commander du carburant.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-2xl bg-[#F6F7F9] hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200 flex items-center justify-between transition-all"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <span className="w-10 h-10 rounded-xl bg-[#16a34a] text-white flex items-center justify-center shrink-0">
+                      <WhatsAppIcon className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-xs text-slate-500">WhatsApp</div>
+                      <div className="text-sm font-bold text-slate-900 tabular-nums">
+                        {COMPANY_INFO.phones.whatsapp}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-semibold text-[#16a34a]">Ouvrir</span>
+                </a>
+
+                <a
+                  href={`tel:${COMPANY_INFO.phones.primaryRaw}`}
+                  className="p-4 rounded-2xl bg-[#F6F7F9] hover:bg-slate-100 flex items-center justify-between transition-colors"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <span className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-amber-600 flex items-center justify-center shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-xs text-slate-500">Téléphone</div>
+                      <div className="text-sm font-bold text-slate-900 tabular-nums">
+                        {COMPANY_INFO.phones.primary}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-xs font-semibold text-slate-600">Appeler</span>
+                </a>
+
+                <div className="p-4 rounded-2xl bg-[#F6F7F9] flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span className="w-10 h-10 rounded-xl bg-white border border-slate-200 text-slate-600 flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-xs text-slate-500">Email</div>
+                      <a
+                        href={`mailto:${COMPANY_INFO.emails.contact}`}
+                        className="text-sm font-bold text-slate-900 hover:underline truncate block"
+                      >
+                        {COMPANY_INFO.emails.contact}
+                      </a>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="p-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-600 shrink-0 transition-colors"
+                    title="Copier l'email"
+                  >
+                    {emailCopied ? (
+                      <CheckCheck className="w-4 h-4 text-[#16a34a]" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
                 </div>
+              </div>
+
+              <div className="pt-2 space-y-1 text-xs text-slate-500">
+                <div className="font-semibold text-slate-800">{COMPANY_INFO.headquarters}</div>
                 <div>
-                  <h3 className="font-bold text-slate-950 text-base">WhatsApp Direct</h3>
-                  <p className="text-xs text-slate-600">Réponse rapide de l'équipe</p>
+                  {COMPANY_INFO.workingHoursSummary.office} · {COMPANY_INFO.workingHoursSummary.emergency}
                 </div>
+                <a
+                  href={COMPANY_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-slate-800 hover:text-slate-950 pt-1"
+                >
+                  <span>Ouvrir sur Google Maps</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
               </div>
-
-              <div className="text-sm font-extrabold text-emerald-800 font-mono">
-                {COMPANY_INFO.phones.whatsapp}
-              </div>
-
-              <a
-                href={defaultWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-all"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Ouvrir WhatsApp en Direct</span>
-              </a>
             </div>
 
-            {/* Direct Phone Card */}
-            <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 space-y-3 shadow-2xs">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold">
-                  <Phone className="w-5 h-5" />
+            {/* Right Interactive Segmented Order Form */}
+            <form onSubmit={handleSendEmail} className="lg:col-span-7 space-y-5">
+              {/* Segmented Fuel Selector */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-2">
+                  Carburant souhaité
+                </label>
+                <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#F6F7F9]">
+                  {fuelOptions.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setFuelType(option)}
+                      className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                        fuelType === option
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  ))}
                 </div>
+              </div>
+
+              {/* Segmented Volume Selector */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 mb-2">
+                  Gabarit de citerne
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {volumeOptions.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setVolume(option)}
+                      className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all tabular-nums ${
+                        volume === option
+                          ? 'bg-slate-900 text-white border-slate-900'
+                          : 'bg-[#F6F7F9] text-slate-700 border-transparent hover:border-slate-300'
+                      }`}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <h3 className="font-bold text-slate-950 text-base">Appel Téléphonique</h3>
-                  <p className="text-xs text-slate-600">Bureau & Astreinte</p>
-                </div>
-              </div>
-
-              <div className="text-sm font-extrabold text-slate-900 font-mono">
-                {COMPANY_INFO.phones.primary}
-              </div>
-
-              <a
-                href={`tel:${COMPANY_INFO.phones.primaryRaw}`}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-950 hover:bg-slate-900 text-white font-bold text-xs transition-colors"
-              >
-                <Phone className="w-4 h-4 text-amber-400" />
-                <span>Appeler maintenant</span>
-              </a>
-            </div>
-
-            {/* Direct Email Address Copy */}
-            <div className="p-4 rounded-2xl bg-white border border-slate-200 flex items-center justify-between text-xs">
-              <div className="truncate pr-2">
-                <div className="text-slate-400 text-[10px] uppercase font-bold">Email de contact</div>
-                <div className="font-mono font-bold text-slate-800 truncate">{COMPANY_INFO.emails.contact}</div>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="shrink-0 p-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 transition-colors"
-                title="Copier l'adresse email"
-              >
-                {emailCopied ? <CheckCheck className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              </button>
-            </div>
-
-          </div>
-
-          {/* Right: Direct Email Form */}
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-amber-600" />
-                <h3 className="font-bold text-slate-950 text-base">Formulaire d'Email Direct</h3>
-              </div>
-              <span className="text-[11px] text-slate-500">Vers {COMPANY_INFO.emails.contact}</span>
-            </div>
-
-            {statusMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>{statusMessage}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleSendEmail} className="space-y-3.5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Votre Nom *</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Nom ou Société *
+                  </label>
                   <input
                     type="text"
                     required
-                    placeholder="Nom ou Société"
+                    placeholder="Nom ou société"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:ring-1 focus:ring-amber-500 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F6F7F9] border border-transparent focus:bg-white focus:border-slate-300 text-sm text-slate-900 focus:outline-none transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Téléphone *</label>
+                  <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+                    Téléphone *
+                  </label>
                   <input
                     type="tel"
                     required
-                    placeholder="06..."
+                    placeholder="+212 6..."
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:ring-1 focus:ring-amber-500 focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F6F7F9] border border-transparent focus:bg-white focus:border-slate-300 text-sm text-slate-900 focus:outline-none transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Votre Email *</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+                  Ville / Adresse de livraison *
+                </label>
                 <input
-                  type="email"
+                  type="text"
                   required
-                  placeholder="contact@exemple.ma"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:ring-1 focus:ring-amber-500 focus:outline-none"
+                  placeholder="Ex: Zone industrielle, quartier, adresse de livraison..."
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-[#F6F7F9] border border-transparent focus:bg-white focus:border-slate-300 text-sm text-slate-900 focus:outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Votre Demande (Volume, carburant, lieu) *</label>
+                <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+                  Précisions
+                </label>
                 <textarea
-                  rows={3}
-                  required
-                  placeholder="Ex: Besoin de 3 000L de Gasoil 10 pour un hôtel à Marrakech..."
+                  rows={2}
+                  placeholder="Volume exact en litres, horaire souhaité..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full p-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:ring-1 focus:ring-amber-500 focus:outline-none"
+                  className="w-full px-4 py-3 rounded-xl bg-[#F6F7F9] border border-transparent focus:bg-white focus:border-slate-300 text-sm text-slate-900 focus:outline-none transition-colors"
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-between">
-                <span className="text-[11px] text-slate-500">Copie directe à l'exploitant</span>
+              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={handleSendWhatsApp}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>Envoyer sur WhatsApp</span>
+                </button>
+
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-950 hover:bg-amber-500 hover:text-slate-950 text-white font-bold text-xs transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>Envoyer l'Email Direct</span>
+                  <span>Envoyer par Email</span>
                 </button>
               </div>
             </form>
           </div>
-
         </div>
-
-        {/* Small Discreet Hours & Location at the bottom (as requested: "and horraire just make it small in the last of the page") */}
-        <div className="max-w-5xl mx-auto pt-6 border-t border-slate-100">
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
-            
-            {/* Small working hours */}
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-700">
-              <span className="inline-flex items-center gap-1.5 font-bold text-slate-900">
-                <Clock className="w-3.5 h-3.5 text-amber-600" />
-                Horaires d'intervention :
-              </span>
-              <span className="bg-white px-2 py-0.5 rounded-md border border-slate-200">
-                {COMPANY_INFO.workingHoursSummary.office}
-              </span>
-              <span className="bg-white px-2 py-0.5 rounded-md border border-slate-200">
-                {COMPANY_INFO.workingHoursSummary.deliveries}
-              </span>
-              <span className="bg-amber-100/70 text-amber-900 font-semibold px-2 py-0.5 rounded-md border border-amber-200">
-                {COMPANY_INFO.workingHoursSummary.emergency}
-              </span>
-            </div>
-
-            {/* Small location link */}
-            <div className="flex items-center gap-2 text-xs shrink-0">
-              <span className="text-slate-500 flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-slate-600" />
-                Sidi Ghanem, Marrakech
-              </span>
-              <a
-                href={COMPANY_INFO.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-amber-700 hover:text-amber-800 underline decoration-amber-400"
-              >
-                <span>Google Maps</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-
-          </div>
-        </div>
-
       </div>
     </section>
   );

@@ -1,137 +1,126 @@
 import React from 'react';
-import { MessageSquare, Mail, Phone, MapPin, Globe, CheckCircle2 } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Phone, ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import { COMPANY_INFO, heroBg } from '../data/petroplusData';
 import { getWhatsAppUrl, getDirectMailtoUrl } from '../utils/communication';
-import { PetroplusLogo } from './PetroplusLogo';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Hero: React.FC = () => {
   const quickWaUrl = getWhatsAppUrl(
-    "Bonjour PETROPLUS, je souhaite planifier une livraison de carburant ou me renseigner sur vos services."
+    'Bonjour PETROPLUS, je souhaite commander une livraison de carburant.'
   );
   const quickMailto = getDirectMailtoUrl(
-    "Demande de livraison / renseignement - PETROPLUS",
-    "Bonjour PETROPLUS,\n\nJe souhaite obtenir des informations pour une livraison de carburant / gestion de station-service.\n\nType de besoin :\nVolume estimé :\nLieu d'intervention :\nSociété / Contact :\nTéléphone :\n\nMerci de votre retour."
+    'Demande de livraison - PETROPLUS',
+    "Bonjour PETROPLUS,\n\nJe souhaite passer une commande de carburant.\n\nProduit :\nVolume estimé :\nLieu de livraison :\nTéléphone :\n\nMerci."
   );
 
   return (
-    <section className="relative overflow-hidden bg-slate-950 text-white min-h-[580px] lg:min-h-[640px] flex items-center justify-center">
-      {/* Background Fleet / Tanker Photo with Professional Dark Gradient Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={heroBg}
-          alt="Flotte de citernes de carburant PETROPLUS"
-          className="w-full h-full object-cover object-center scale-105"
-        />
-        {/* Layered overlays for contrast and readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/85 to-slate-950/70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-        <div className="max-w-3xl space-y-6 text-left">
-          
-          {/* Logo Showcase & Badge (Transparent, no white background) */}
-          <div className="flex flex-wrap items-center gap-4">
-            <PetroplusLogo className="h-10 sm:h-12 w-auto" variant="light" />
-
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-slate-200">
-              <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-              <span>Depuis 2021 • +20 ans d'expérience au Maroc</span>
-            </div>
-          </div>
-
-          {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]">
-            Transport & Distribution de <span className="text-amber-400">Carburants</span> & Gestion de Stations-Service
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-            Approvisionnement sécurisé en <strong className="text-white">Gasoil 10, Sans Plomb et Fioul</strong> pour entreprises, hôtels, usines, chantiers BTP, stations-service et résidences privées.
-          </p>
-
-          {/* Coverage Rule Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl pt-1">
-            <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
-                <MapPin className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                  Livraison à Domicile (2T)
-                </div>
-                <div className="text-xs font-semibold text-white mt-0.5">
-                  Active à Marrakech & Région
-                </div>
-                <div className="text-[11px] text-slate-300">
-                  Palmeraie, Targa, villas, Riads en Médina.
-                </div>
-              </div>
+    <section className="pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left 7 Cols: Editorial Display Typography */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="lg:col-span-6 space-y-6"
+          >
+            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+              Distribution Nationale · Depuis 2021 · +20 ans d&apos;expertise
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-emerald-400/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                <Globe className="w-4 h-4" />
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.06]">
+              Distribution de carburants &amp; gestion de stations-service.
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              Livraison certifiée en <strong className="font-semibold text-slate-900">Gasoil 10</strong>,{' '}
+              <strong className="font-semibold text-slate-900">Sans Plomb</strong> et{' '}
+              <strong className="font-semibold text-slate-900">Fioul</strong> — de 2 400 L en zone
+              urbaine à 40 000 L en grand vrac.
+            </p>
+
+            {/* Primary Actions */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <a
+                href={quickWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold shadow-sm transition-all"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>Commander sur WhatsApp</span>
+                <ArrowUpRight className="w-4 h-4 opacity-80" />
+              </a>
+
+              <a
+                href={`tel:${COMPANY_INFO.phones.primaryRaw}`}
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-900 text-sm font-semibold tabular-nums shadow-2xs transition-colors"
+              >
+                <Phone className="w-4 h-4 text-amber-600" />
+                <span>{COMPANY_INFO.phones.primary}</span>
+              </a>
+            </div>
+
+            {/* Clean Inline Metadata */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-500">
+              <a
+                href={quickMailto}
+                className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-slate-950 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-slate-400" />
+                <span>{COMPANY_INFO.emails.contact}</span>
+              </a>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                <span>{COMPANY_INFO.headquarters}</span>
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Right 6 Cols: 2026 Bento Visual Stack */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut', delay: 0.06 }}
+            className="lg:col-span-6 space-y-3"
+          >
+            <div className="rounded-[26px] bg-white p-2 border border-slate-200/75 shadow-[0_18px_45px_-24px_rgba(15,23,42,0.16)]">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-slate-100">
+                <img
+                  src={heroBg}
+                  alt="Flotte de camions-citernes PETROPLUS"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                  Citernes 6T, 15T & 33T
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-2xl bg-white border border-slate-200/75 p-4 sm:p-5">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
+                  Proximité · Accès Étroits
                 </div>
-                <div className="text-xs font-semibold text-white mt-0.5">
-                  Disponibles dans TOUT LE MAROC
+                <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 tabular-nums">
+                  Citerne 2T · 2 400 L
                 </div>
-                <div className="text-[11px] text-slate-300">
-                  Industries, stations-service, chantiers, flottes.
+                <div className="text-xs text-slate-500 mt-0.5">
+                  Villas, établissements &amp; accès étroits
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-white border border-slate-200/75 p-4 sm:p-5">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                  National · Grand Vrac
+                </div>
+                <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 tabular-nums">
+                  6T · 15T · 33T
+                </div>
+                <div className="text-xs text-slate-500 mt-0.5">
+                  Usines, BTP, hôtels &amp; stations
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Direct Actions: WhatsApp & Mail ON THE FIRST PAGE (as requested: "whatsapp et mail only sur la premier page") */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-3">
-            <a
-              href={quickWaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-900/40 transition-all hover:scale-102"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>WhatsApp Direct</span>
-            </a>
-
-            <a
-              href={quickMailto}
-              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl text-sm font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 shadow-md transition-all hover:scale-102"
-            >
-              <Mail className="w-4 h-4" />
-              <span>Email Direct</span>
-            </a>
-
-            <a
-              href={`tel:${COMPANY_INFO.phones.primaryRaw}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-sm transition-colors"
-            >
-              <Phone className="w-4 h-4 text-amber-400" />
-              <span>{COMPANY_INFO.phones.primary}</span>
-            </a>
-          </div>
-
-          {/* Quality indicators */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-300 pt-2 border-t border-white/10">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              Volucompteurs certifiés
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              Citernes 2T, 6T, 15T & 33T
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              Astreinte 24/7
-            </span>
-          </div>
-
+          </motion.div>
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ import { FloatingActionBar } from './components/FloatingActionBar';
 
 export default function App() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-amber-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F6F7F9] text-slate-900 selection:bg-emerald-100 selection:text-slate-900">
       {/* Sticky Header */}
       <Navbar />
 
@@ -18,16 +18,16 @@ export default function App() {
         {/* Hero Section */}
         <Hero />
 
-        {/* About Section: History, 2021, +20y experience, base Marrakech, B2B focus */}
-        <AboutSection />
-
-        {/* Fleet Section with real photos of 2T, 6T, 15T and 33T */}
+        {/* Interactive Fleet Explorer */}
         <FleetSection />
 
-        {/* Sectors Section with interactive buttons and full details reveal */}
+        {/* About Bento */}
+        <AboutSection />
+
+        {/* Sectors Grid */}
         <SectorsSection />
 
-        {/* Direct Contact (WhatsApp & Email) with small discreet hours & location at the bottom */}
+        {/* Dispatch & Order Hub */}
         <ContactSection />
       </main>
 

@@ -1,9 +1,15 @@
-// Fleet images with blurred license plates for 2T and 6T, plus 15T and 33T
+// Unbranded Moroccan fleet images + Moroccan documentary sector photos
 import img2T from '../assets/images/citerne_2t_blurred_1792111784687.jpg';
 import img6T from '../assets/images/citerne_6t_blurred_1792111785141.jpg';
 import img15T from '../assets/images/citerne_15t_truck_1792110853723.jpg';
 import img33T from '../assets/images/citerne_33t_truck_1792110853656.jpg';
 import heroBg from '../assets/images/hero_fleet_bg_1792111785705.jpg';
+import sectorHotels from '../assets/images/sector_hotels.jpg';
+import sectorUsines from '../assets/images/sector_usines.jpg';
+import sectorBtp from '../assets/images/sector_btp.jpg';
+import sectorFlottes from '../assets/images/sector_flottes.jpg';
+import sectorDomicile from '../assets/images/sector_domicile.jpg';
+import sectorUrgence from '../assets/images/sector_urgence.jpg';
 
 export { heroBg };
 
@@ -25,6 +31,7 @@ export interface SectorDetail {
   title: string;
   shortLabel: string;
   icon: string;
+  image: string;
   badge: string;
   coverageNote: string;
   description: string;
@@ -37,28 +44,28 @@ export const COMPANY_INFO = {
   legalName: "PETROPLUS SARL",
   founded: 2021,
   experience: "+20 ans d'expertise dans le secteur pétrolier au Maroc",
-  baseCity: "Marrakech",
-  headquarters: "Zone Industrielle Sidi Ghanem, Route de Safi, Marrakech",
+  baseCity: "Maroc",
+  headquarters: "Bd Allal Fassi, Marstane Amerchich",
   activities: [
     "Transport et distribution de carburants (Gasoil 10, Sans Plomb, Fioul)",
     "Gestion et exploitation de stations-service au Maroc",
     "Approvisionnement B2B et livraison directe sur site",
-    "Livraison à domicile à Marrakech (Citerne 2T compacte)",
+    "Livraison de proximité (Citerne 2T compacte)",
     "Livraison nationale 6T, 15T et 33T dans tout le Maroc"
   ],
   phones: {
-    primary: "+212 5 24 33 45 80",
-    primaryRaw: "+212524334580",
-    whatsapp: "+212 6 61 48 92 10",
-    whatsappRaw: "212661489210",
-    emergency247: "+212 6 61 90 20 40",
-    emergencyRaw: "+212661902040",
+    primary: "+212 6 14 70 43 56",
+    primaryRaw: "+212614704356",
+    whatsapp: "+212 7 73 80 04 63",
+    whatsappRaw: "212773800463",
+    emergency247: "+212 6 14 70 43 56",
+    emergencyRaw: "+212614704356",
   },
   emails: {
     contact: "contact@petroplus.ma",
-    directUser: "baddahibrahim@gmail.com",
+    orders: "contact@petroplus.ma",
   },
-  googleMapsUrl: "https://maps.google.com/?q=Sidi+Ghanem+Marrakech+Morocco",
+  googleMapsUrl: "https://maps.google.com/?q=Bd+Allal+Fassi+Marstane+Amerchich",
   workingHoursSummary: {
     office: "Lun - Sam : 07h30 - 19h30",
     deliveries: "Rotations 6j/7 (06h00 - 21h00)",
@@ -74,8 +81,8 @@ export const FLEET_DATA: TruckSpec[] = [
     capacityLitres: "Env. 2 400 Litres",
     tag: "Accès Étroits & Résidentiel",
     image: img2T,
-    coverageZone: "Active à Marrakech",
-    idealFor: "Villas, Riads en Médina, allées étroites et sous-sols.",
+    coverageZone: "Urbain & Proximité",
+    idealFor: "Résidences, établissements hôteliers, allées étroites et sous-sols.",
     dimensions: "Châssis compact Kia Bongo 4x2, rayon de braquage ultra-court.",
     equipment: [
       "Volumètre digital étalonné",
@@ -143,11 +150,12 @@ export const SECTORS_DATA: SectorDetail[] = [
     title: "Hôtels, Riads & Resorts",
     shortLabel: "Hôtels & Riads",
     icon: "Building2",
+    image: sectorHotels,
     badge: "Discrétion & Continuité",
-    coverageNote: "Marrakech (accès 2T) et tout le Maroc (6T+)",
+    coverageNote: "Accès 2T en zone urbaine et tout le Maroc (6T+)",
     description: "Alimentation continue des cuves de chaudière (chauffage chambres & piscines) et des générateurs de secours avec horaires décalés pour préserver le confort des clients.",
     keyBenefits: [
-      "Accès aux ruelles étroites de Médina avec le camion 2T",
+      "Accès aux ruelles et entrées étroites avec le camion 2T",
       "Carburant de qualité préservant vos brûleurs",
       "Livraisons le matin tôt ou de nuit"
     ],
@@ -158,6 +166,7 @@ export const SECTORS_DATA: SectorDetail[] = [
     title: "Usines & Unités Industrielles",
     shortLabel: "Usines & Industrie",
     icon: "Factory",
+    image: sectorUsines,
     badge: "Tout le Maroc",
     coverageNote: "Livraison dans tout le Maroc (6T, 15T, 33T)",
     description: "Fourniture de Gasoil et Fioul industriel sous contrat régulier ou commande ponctuelle pour usines, minoteries et centrales thermiques avec dépotage certifié.",
@@ -173,6 +182,7 @@ export const SECTORS_DATA: SectorDetail[] = [
     title: "Chantiers BTP & Engins",
     shortLabel: "Chantiers BTP",
     icon: "HardHat",
+    image: sectorBtp,
     badge: "Tout le Maroc",
     coverageNote: "Sur pistes et chantiers dans tout le Maroc",
     description: "Ravitaillement direct au réservoir des pelles mécaniques, niveleuses, concasseurs et groupes mobiles. Zéro perte de temps pour vos équipes sur site.",
@@ -188,6 +198,7 @@ export const SECTORS_DATA: SectorDetail[] = [
     title: "Flottes d'Entreprises",
     shortLabel: "Flottes B2B",
     icon: "Truck",
+    image: sectorFlottes,
     badge: "B2B Professionnel",
     coverageNote: "Tout le Maroc pour cuves 6T+",
     description: "Approvisionnement de vos cuves privatives de dépôt pour alimenter flottes de camions, autocars touristiques et véhicules utilitaires.",
@@ -203,8 +214,9 @@ export const SECTORS_DATA: SectorDetail[] = [
     title: "Livraison à Domicile & Villas",
     shortLabel: "Domicile & Villas",
     icon: "Home",
-    badge: "Actif à Marrakech",
-    coverageNote: "Exclusivement à Marrakech (Palmeraie, Targa, Ourika...)",
+    image: sectorDomicile,
+    badge: "Proximité 2T",
+    coverageNote: "Livraison résidentielle directe en citerne compacte",
     description: "Remplissage propre et soigné de votre cuve de Gasoil pour le chauffage de votre villa ou domaine privé. Le camion 2T passe aisément les allées et portails résidentiels.",
     keyBenefits: [
       "Citerne 2 Tonnes compacte sans dégât aux allées",
@@ -218,12 +230,13 @@ export const SECTORS_DATA: SectorDetail[] = [
     title: "Urgence Groupe Électrogène 24/7",
     shortLabel: "Urgence 24/7",
     icon: "Zap",
+    image: sectorUrgence,
     badge: "Astreinte Non-Stop",
-    coverageNote: "Intervention sous 2h à Marrakech",
+    coverageNote: "Intervention express sous 2h",
     description: "Alerte niveau bas ou coupure de courant sur votre groupe électrogène critique ? Notre équipe d'astreinte intervient 24h/24 et 7j/7 pour un ravitaillement express.",
     keyBenefits: [
       "Ligne d'astreinte dédiée joignable 24/7",
-      "Intervention sous 2 heures sur Marrakech",
+      "Intervention rapide sous 2 heures",
       "Raccordement d'urgence immédiat"
     ],
     recommendedTruck: "Citerne 2T ou 6T"

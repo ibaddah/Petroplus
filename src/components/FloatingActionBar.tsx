@@ -1,47 +1,33 @@
 import React from 'react';
-import { MessageSquare, Phone, Mail } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { COMPANY_INFO } from '../data/petroplusData';
-import { getWhatsAppUrl, getDirectMailtoUrl } from '../utils/communication';
+import { getWhatsAppUrl } from '../utils/communication';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const FloatingActionBar: React.FC = () => {
   const quickWaUrl = getWhatsAppUrl(
-    "Bonjour PETROPLUS Marrakech, je souhaite passer une commande de carburant."
-  );
-  const quickMailto = getDirectMailtoUrl(
-    "Commande de carburant - PETROPLUS",
-    "Bonjour PETROPLUS,\n\nJe souhaite passer une commande de carburant.\n\nNom :\nTéléphone :\nVolume estimé :\nLieu de livraison :"
+    'Bonjour PETROPLUS, je souhaite passer une commande de carburant.'
   );
 
   return (
     <div className="fixed bottom-3 left-3 right-3 z-40 sm:hidden">
-      <div className="bg-slate-950/95 backdrop-blur-md rounded-2xl p-2 border border-slate-800 shadow-2xl flex items-center justify-between gap-2">
-        {/* WhatsApp */}
+      <div className="bg-white/95 backdrop-blur-xl rounded-2xl p-1.5 border border-slate-200/80 shadow-lg flex items-center gap-2">
         <a
           href={quickWaUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-600 active:bg-emerald-700 text-white font-bold text-xs shadow-md"
+          className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#16a34a] text-white font-semibold text-xs"
         >
-          <MessageSquare className="w-4 h-4 shrink-0" />
+          <WhatsAppIcon className="w-3.5 h-3.5" />
           <span>WhatsApp</span>
         </a>
 
-        {/* Call */}
         <a
           href={`tel:${COMPANY_INFO.phones.primaryRaw}`}
-          className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-amber-400 active:bg-amber-500 text-slate-950 font-bold text-xs shadow-md"
+          className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 text-slate-900 font-semibold text-xs"
         >
-          <Phone className="w-4 h-4 shrink-0" />
+          <Phone className="w-3.5 h-3.5 text-amber-600" />
           <span>Appeler</span>
-        </a>
-
-        {/* Email */}
-        <a
-          href={quickMailto}
-          className="flex items-center justify-center py-2.5 px-3 rounded-xl bg-white/10 active:bg-white/20 text-white text-xs border border-white/10"
-          aria-label="Envoyer un email direct"
-        >
-          <Mail className="w-4 h-4 text-amber-400" />
         </a>
       </div>
     </div>
