@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <path d="M12 40C15 22 28 11 46 11C51 11 55 13 58 16C52 13 44 12 37 13C24 14 15 24 12 40Z" fill="#E52020"/>
+  <path d="M18 42C21 28 31 19 46 19C51 19 55 21 58 24C53 21 47 20 40 21C29 22 21 30 18 42Z" fill="#3DAA25"/>
+  <path d="M14 45C19 52 31 55 44 52C50 51 54 48 56 46C51 49 44 50 37 49C26 48 18 43 14 45Z" fill="#FAA61A"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="14" fill="#0F172A">PP</text>
+</svg>
