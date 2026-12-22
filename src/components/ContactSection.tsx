@@ -7,24 +7,12 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [fuelType, setFuelType] = useState('Gasoil 10');
-  const [volume, setVolume] = useState('2T (2 000 L)');
   const [location, setLocation] = useState('');
   const [message, setMessage] = useState('');
   const [emailCopied, setEmailCopied] = useState(false);
 
-  const fuelOptions = ['Gasoil 10', 'Sans Plomb 95', 'Fioul'];
-  const volumeOptions = [
-    '2T (2 000 L)',
-    '6T (6 000 L)',
-    '15T (15 000 L)',
-    '33T (33 000 L)',
-  ];
-
   const buildOrderSummary = () =>
     [
-      `Produit : ${fuelType}`,
-      `Volume / Citerne : ${volume}`,
       `Lieu de livraison : ${location || 'Non précisé'}`,
       `Nom / Société : ${name || 'Client'}`,
       `Téléphone : ${phone || 'Non précisé'}`,
@@ -36,7 +24,7 @@ export const ContactSection: React.FC = () => {
   const handleSendEmail = (e: React.FormEvent) => {
     e.preventDefault();
     window.location.href = getDirectMailtoUrl(
-      `Commande ${fuelType} - ${name || 'Client'}`,
+      `Commande de carburant - ${name || 'Client'}`,
       `Bonjour PETROPLUS,\n\n${buildOrderSummary()}\n`
     );
   };
@@ -157,54 +145,8 @@ export const ContactSection: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Interactive Segmented Order Form */}
+            {/* Right Order Form */}
             <form onSubmit={handleSendEmail} className="lg:col-span-7 space-y-5">
-              {/* Segmented Fuel Selector */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-2">
-                  Carburant souhaité
-                </label>
-                <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-[#F6F7F9]">
-                  {fuelOptions.map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => setFuelType(option)}
-                      className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                        fuelType === option
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Segmented Volume Selector */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-600 mb-2">
-                  Gabarit de citerne
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {volumeOptions.map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => setVolume(option)}
-                      className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all tabular-nums ${
-                        volume === option
-                          ? 'bg-slate-900 text-white border-slate-900'
-                          : 'bg-[#F6F7F9] text-slate-700 border-transparent hover:border-slate-300'
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-slate-600 mb-1.5">
