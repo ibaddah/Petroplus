@@ -12,4 +12,28 @@
       <image:caption>Transport et distribution de carburants (Gasoil 10, Sans Plomb 95, Fioul) au Maroc en citernes certifiées 2T, 6T, 15T et 33T.</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://petroplus.ma/livraison-gasoil-maroc.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://petroplus.ma/carburant-btp-chantiers.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://petroplus.ma/approvisionnement-groupes-electrogenes.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://petroplus.ma/transport-citerne-hydrocarbures.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
