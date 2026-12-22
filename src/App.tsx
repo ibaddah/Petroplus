@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { FleetSection } from './components/FleetSection';
 import { SectorsSection } from './components/SectorsSection';
+import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingActionBar } from './components/FloatingActionBar';
@@ -26,6 +27,9 @@ export default function App() {
 
         {/* Sectors Grid */}
         <SectorsSection />
+
+        {/* FAQ Section for Users & SEO */}
+        <FaqSection />
 
         {/* Dispatch & Order Hub */}
         <ContactSection />

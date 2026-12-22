@@ -26,9 +26,10 @@ export const SectorsSection: React.FC = () => {
                 <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
                   <img
                     src={sector.image}
-                    alt={sector.title}
+                    alt={`${sector.title} — livraison de carburant PETROPLUS au Maroc`}
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 

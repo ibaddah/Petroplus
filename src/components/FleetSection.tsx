@@ -61,8 +61,9 @@ export const FleetSection: React.FC = () => {
                 <img
                   key={activeTruck.id}
                   src={activeTruck.image}
-                  alt={activeTruck.name}
+                  alt={`${activeTruck.name} (${activeTruck.capacityLitres}) — PETROPLUS distribution de carburants au Maroc`}
                   className="w-full h-full object-cover"
+                  decoding="async"
                 />
               </div>
             </div>

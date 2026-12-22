@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://petroplus.ma/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://petroplus.ma/og-image.jpg</image:loc>
+      <image:title>PETROPLUS — Flotte de citernes pour la distribution de carburants au Maroc</image:title>
+      <image:caption>Transport et distribution de carburants (Gasoil 10, Sans Plomb 95, Fioul) au Maroc en citernes certifiées 2T, 6T, 15T et 33T.</image:caption>
+    </image:image>
   </url>
 </urlset>

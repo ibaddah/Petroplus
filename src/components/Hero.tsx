@@ -89,8 +89,10 @@ export const Hero: React.FC = () => {
               <div className="aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-slate-100">
                 <img
                   src={heroBg}
-                  alt="Flotte de camions-citernes PETROPLUS"
+                  alt="Flotte de camions-citernes PETROPLUS pour le transport et la distribution de carburants au Maroc"
                   className="w-full h-full object-cover object-center"
+                  fetchPriority="high"
+                  decoding="async"
                 />
               </div>
             </div>
