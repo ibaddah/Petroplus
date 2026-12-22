@@ -92,7 +92,7 @@ export const FleetSection: React.FC = () => {
                 ))}
               </div>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 <a
                   href={truckWaUrl}
                   target="_blank"
@@ -102,6 +102,12 @@ export const FleetSection: React.FC = () => {
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>Commander ({activeTruck.tonnage})</span>
                   <ArrowUpRight className="w-4 h-4 opacity-80" />
+                </a>
+                <a
+                  href="/transport-citerne-hydrocarbures.html"
+                  className="text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 underline underline-offset-4 transition-colors"
+                >
+                  Transport de produits pétroliers par citerne
                 </a>
               </div>
             </div>

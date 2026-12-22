@@ -29,8 +29,8 @@ export const Hero: React.FC = () => {
               Distribution Nationale · Depuis 2021 · +20 ans d&apos;expertise
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.06]">
-              Distribution de carburants &amp; gestion de stations-service.
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.05rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.08]">
+              Distribution de carburant et de produits pétroliers au Maroc
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">

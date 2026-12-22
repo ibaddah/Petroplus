@@ -1,5 +1,33 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { SECTORS_DATA } from '../data/petroplusData';
+
+const SECTOR_LINKS: Record<string, { href: string; label: string }> = {
+  hotels: {
+    href: '/approvisionnement-groupes-electrogenes.html',
+    label: 'Approvisionnement hôtels & groupes électrogènes',
+  },
+  usines: {
+    href: '/livraison-gasoil-maroc.html',
+    label: 'Livraison de gasoil en vrac',
+  },
+  btp: {
+    href: '/carburant-btp-chantiers.html',
+    label: 'Livraison de carburant chantier',
+  },
+  flottes: {
+    href: '/livraison-gasoil-maroc.html',
+    label: 'Fournisseur de carburant pour entreprises',
+  },
+  domicile: {
+    href: '/transport-citerne-hydrocarbures.html',
+    label: 'Citerne compacte 2T',
+  },
+  urgence: {
+    href: '/approvisionnement-groupes-electrogenes.html',
+    label: 'Urgence groupes électrogènes',
+  },
+};
 
 export const SectorsSection: React.FC = () => {
   return (
@@ -17,37 +45,50 @@ export const SectorsSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {SECTORS_DATA.map((sector) => (
-            <article
-              key={sector.id}
-              className="group rounded-3xl bg-white border border-slate-200/75 overflow-hidden flex flex-col justify-between hover:border-slate-300 hover:shadow-[0_14px_34px_-22px_rgba(15,23,42,0.14)] transition-all"
-            >
-              <div>
-                <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                  <img
-                    src={sector.image}
-                    alt={`${sector.title} — livraison de carburant PETROPLUS au Maroc`}
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-
-                <div className="p-6 space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-xs font-semibold">
-                    <span className="text-amber-700">{sector.recommendedTruck}</span>
-                    <span className="text-slate-400">{sector.badge}</span>
+          {SECTORS_DATA.map((sector) => {
+            const link = SECTOR_LINKS[sector.id];
+            return (
+              <article
+                key={sector.id}
+                className="group rounded-3xl bg-white border border-slate-200/75 overflow-hidden flex flex-col justify-between hover:border-slate-300 hover:shadow-[0_14px_34px_-22px_rgba(15,23,42,0.14)] transition-all"
+              >
+                <div>
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+                    <img
+                      src={sector.image}
+                      alt={`${sector.title} — livraison de carburant PETROPLUS au Maroc`}
+                      className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900">{sector.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{sector.description}</p>
-                </div>
-              </div>
 
-              <div className="px-6 pb-5 pt-3 border-t border-slate-100 text-xs text-slate-500">
-                {sector.coverageNote}
-              </div>
-            </article>
-          ))}
+                  <div className="p-6 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                      <span className="text-amber-700">{sector.recommendedTruck}</span>
+                      <span className="text-slate-400">{sector.badge}</span>
+                    </div>
+                    <h3 className="text-lg font-bold text-slate-900">{sector.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{sector.description}</p>
+                  </div>
+                </div>
+
+                <div className="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-3 text-xs text-slate-500">
+                  <span className="truncate">{sector.coverageNote}</span>
+                  {link && (
+                    <a
+                      href={link.href}
+                      className="inline-flex items-center gap-0.5 font-semibold text-slate-800 hover:text-[#16a34a] shrink-0 transition-colors"
+                      aria-label={link.label}
+                    >
+                      <span>Détails</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
