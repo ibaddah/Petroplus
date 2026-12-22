@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
     <footer className="py-8 pb-20 sm:pb-8 text-slate-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <PetroplusLogo className="h-8 w-auto" variant="dark" />
+          <PetroplusLogo className="h-10 w-auto" variant="dark" />
           <p className="text-xs text-slate-500">
             © {new Date().getFullYear()} {COMPANY_INFO.legalName} · {COMPANY_INFO.headquarters}
           </p>

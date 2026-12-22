@@ -23,7 +23,7 @@ export const Navbar: React.FC = () => {
     <header className="sticky top-0 z-50 pt-3 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto rounded-2xl bg-white/85 backdrop-blur-xl border border-slate-200/75 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.12)] px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
         <a href="#" className="flex items-center shrink-0" aria-label="PETROPLUS Accueil">
-          <PetroplusLogo className="h-8 sm:h-9 w-auto" variant="dark" />
+          <PetroplusLogo className="h-10 sm:h-11 w-auto" variant="dark" />
         </a>
 
         <nav className="hidden md:flex items-center gap-1">
