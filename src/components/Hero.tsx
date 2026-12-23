@@ -26,8 +26,8 @@ export const Hero: React.FC = () => {
                 Distribution Nationale · +20 ans d&apos;expertise
               </div>
 
-              <h1 className="text-[2rem] sm:text-4xl lg:text-[3.2rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.06]">
-                Distribution de carburant au Maroc
+              <h1 className="text-[1.85rem] sm:text-4xl lg:text-[3rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.07]">
+                Transport et distribution de carburant au Maroc
               </h1>
 
               <p className="text-sm sm:text-base lg:text-[17px] text-slate-600 leading-relaxed max-w-lg">
