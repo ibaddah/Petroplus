@@ -8,38 +8,19 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Qui est PETROPLUS au Maroc ?',
+    question: 'Quels carburants distribue PETROPLUS au Maroc ?',
     answer:
-      'PETROPLUS (PETROPLUS SARL) est une société marocaine fondée en 2021 et basée à Marrakech (Bd Allal Fassi, Marstane Amerchich), spécialisée dans la distribution de carburant et le transport de produits pétroliers.',
+      'Nous distribuons du Gasoil 10 ppm, du Sans Plomb 95 et du Fioul pour les installations industrielles, chaudières, flottes et chantiers.',
   },
   {
-    question: 'Livrez-vous les particuliers ?',
-    answer: 'Oui, PETROPLUS livre les particuliers comme les entreprises.',
+    question: 'Quelles sont vos capacités de livraison ?',
+    answer:
+      "De 2 000 L (2T) pour les accès urbains étroits, hôtels ou villas, jusqu'à 33 000 L (33T) en semi-remorque pour les forts volumes industriels et nationaux.",
   },
   {
-    question: 'Quels carburants distribuez-vous au Maroc ?',
+    question: 'Livrez-vous uniquement à Marrakech ?',
     answer:
-      'PETROPLUS assure la distribution directe de Gasoil 10, Sans Plomb 95 et Fioul, ainsi que la gestion technique et l’exploitation de stations-service au Maroc.',
-  },
-  {
-    question: 'Quelles capacités de citernes sont disponibles ?',
-    answer:
-      'Notre flotte dispose de quatre capacités : 2T (2 000 Litres), 6T (6 000 Litres), 15T (15 000 Litres) et 33T (33 000 Litres), adaptées selon votre livraison.',
-  },
-  {
-    question: 'À qui s’adresse votre service de livraison de carburant ?',
-    answer:
-      'Nous livrons les entreprises, usines, hôtels et riads, chantiers BTP, parcs auto, stations-service ainsi que les domiciles et villas.',
-  },
-  {
-    question: 'Comment sont mesurés les volumes livrés ?',
-    answer:
-      'Chaque camion-citerne est équipé de volucompteurs étalonnés, avec remise d’un bon de livraison de dépotage à chaque passage.',
-  },
-  {
-    question: 'Comment passer une commande chez PETROPLUS ?',
-    answer:
-      'Vous pouvez demander un devis ou commander directement par WhatsApp au +212 7 73 80 04 63, par téléphone au +212 6 14 70 43 56, par email à contact@petroplus.ma ou via le formulaire de commande sur cette page.',
+      'Non. Notre siège et une grande partie de nos clients se trouvent à Marrakech, mais notre flotte assure le transport et la distribution de carburant partout au Maroc.',
   },
 ];
 

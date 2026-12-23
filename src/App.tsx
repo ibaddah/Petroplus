@@ -6,6 +6,7 @@ import { FleetSection } from './components/FleetSection';
 import { SectorsSection } from './components/SectorsSection';
 import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
+import { ZonesSection } from './components/ZonesSection';
 import { Footer } from './components/Footer';
 import { FloatingActionBar } from './components/FloatingActionBar';
 
@@ -33,6 +34,9 @@ export default function App() {
 
         {/* Dispatch & Order Hub */}
         <ContactSection />
+
+        {/* Zones de livraison */}
+        <ZonesSection />
       </main>
 
       {/* Footer */}

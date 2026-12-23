@@ -30,16 +30,17 @@ export const Hero: React.FC = () => {
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-[3.05rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.08]">
-              PETROPLUS, distribution de gasoil et de carburant au Maroc
+              Distribution de carburant au Maroc
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              PETROPLUS est une société marocaine de distribution de carburant basée à Marrakech.
-              Livraison en{' '}
-              <strong className="font-semibold text-slate-900">Gasoil 10</strong>,{' '}
+              Basé à Marrakech, PETROPLUS est votre partenaire de confiance pour la distribution de
+              carburant au Maroc. Nous approvisionnons les professionnels (entreprises, chantiers
+              BTP, hôtels, usines, cliniques, flottes de transport et stations) en{' '}
+              <strong className="font-semibold text-slate-900">Gasoil 10 ppm</strong>,{' '}
               <strong className="font-semibold text-slate-900">Sans Plomb 95</strong> et{' '}
-              <strong className="font-semibold text-slate-900">Fioul</strong> — de 2 000 L à
-              33 000 L.
+              <strong className="font-semibold text-slate-900">Fioul</strong>, avec des livraisons
+              partout au Maroc grâce à notre flotte de citernes de 2T (2 000 L) à 33T (33 000 L).
             </p>
 
             {/* Primary Actions */}
