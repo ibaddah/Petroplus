@@ -8,9 +8,9 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Qui est Petro Plus au Maroc ?',
+    question: 'Qui est PETROPLUS au Maroc ?',
     answer:
-      'PETROPLUS, aussi écrit Petro Plus (PETROPLUS SARL), est une société marocaine fondée en 2021 et basée à Marrakech (Bd Allal Fassi, Marstane Amerchich), spécialisée dans la distribution de carburant et le transport de produits pétroliers.',
+      'PETROPLUS (PETROPLUS SARL) est une société marocaine fondée en 2021 et basée à Marrakech (Bd Allal Fassi, Marstane Amerchich), spécialisée dans la distribution de carburant et le transport de produits pétroliers.',
   },
   {
     question: 'Livrez-vous les particuliers ?',

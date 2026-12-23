@@ -75,9 +75,8 @@ export const AboutSection: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
             <div className="space-y-3">
             <p>
-                <strong className="font-semibold text-slate-900">PETROPLUS</strong>, aussi écrit{' '}
-                <strong className="font-semibold text-slate-900">Petro Plus</strong> (PETROPLUS
-                SARL), est une société marocaine spécialisée dans la distribution de carburant et le
+                <strong className="font-semibold text-slate-900">PETROPLUS</strong> (PETROPLUS
+                SARL) est une société marocaine spécialisée dans la distribution de carburant et le
                 transport de produits pétroliers. Installée à Marrakech, au Bd Allal Fassi, Marstane
                 Amerchich, notre entreprise sert aussi bien les{' '}
                 <strong className="font-semibold text-slate-900">particuliers</strong> que les{' '}

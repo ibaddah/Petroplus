@@ -34,8 +34,8 @@ export const Hero: React.FC = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              PETROPLUS, aussi écrit Petro Plus, est une société marocaine de distribution de
-              carburant basée à Marrakech. Livraison en{' '}
+              PETROPLUS est une société marocaine de distribution de carburant basée à Marrakech.
+              Livraison en{' '}
               <strong className="font-semibold text-slate-900">Gasoil 10</strong>,{' '}
               <strong className="font-semibold text-slate-900">Sans Plomb 95</strong> et{' '}
               <strong className="font-semibold text-slate-900">Fioul</strong> — de 2 000 L à
