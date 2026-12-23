@@ -20,14 +20,14 @@ export default function App() {
         {/* Hero Section */}
         <Hero />
 
+        {/* Sectors Grid */}
+        <SectorsSection />
+
         {/* Interactive Fleet Explorer */}
         <FleetSection />
 
-        {/* About Bento */}
+        {/* About Bento, Editorial Overview & Particuliers */}
         <AboutSection />
-
-        {/* Sectors Grid */}
-        <SectorsSection />
 
         {/* FAQ Section for Users & SEO */}
         <FaqSection />

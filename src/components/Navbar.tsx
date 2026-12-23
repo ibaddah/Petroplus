@@ -9,9 +9,9 @@ export const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
+    { label: 'Secteurs', href: '#secteurs' },
     { label: 'Flotte', href: '#flotte' },
     { label: 'Expertise', href: '#apropos' },
-    { label: 'Secteurs', href: '#secteurs' },
     { label: 'Commander', href: '#contact' },
   ];
 
