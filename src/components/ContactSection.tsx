@@ -64,9 +64,8 @@ export const ContactSection: React.FC = () => {
                     Devis &amp; commande rapide
                   </h2>
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Besoin d&apos;un <strong className="font-semibold text-slate-900">devis gratuit</strong>{' '}
-                    ou d&apos;une livraison urgente ? Écrivez-nous ou appelez à tout moment, notre
-                    équipe répond 7j/7.
+                    Écrivez-nous ou appelez à tout moment — notre équipe répond 7j/7, même en cas
+                    d&apos;urgence.
                   </p>
                 </div>
 
@@ -82,7 +81,7 @@ export const ContactSection: React.FC = () => {
                         <WhatsAppIcon className="w-4 h-4" />
                       </span>
                       <div>
-                        <div className="text-xs text-slate-500">WhatsApp · Devis &amp; urgence 24/7</div>
+                        <div className="text-xs text-slate-500">WhatsApp · 7j/7</div>
                         <div className="text-sm font-bold text-slate-900 tabular-nums">
                           {COMPANY_INFO.phones.whatsapp}
                         </div>
@@ -100,7 +99,7 @@ export const ContactSection: React.FC = () => {
                         <Phone className="w-4 h-4" />
                       </span>
                       <div>
-                        <div className="text-xs text-slate-500">Appel direct · Urgences 24/7</div>
+                        <div className="text-xs text-slate-500">Appel direct · 24h/24</div>
                         <div className="text-sm font-bold text-slate-900 tabular-nums">
                           {COMPANY_INFO.phones.primary}
                         </div>
@@ -115,7 +114,7 @@ export const ContactSection: React.FC = () => {
                         <Mail className="w-4 h-4" />
                       </span>
                       <div className="min-w-0">
-                        <div className="text-xs text-slate-500">Email · Devis &amp; commandes</div>
+                        <div className="text-xs text-slate-500">Email</div>
                         <a
                           href={`mailto:${COMPANY_INFO.emails.contact}`}
                           className="text-sm font-bold text-slate-900 hover:underline truncate block"
@@ -165,10 +164,10 @@ export const ContactSection: React.FC = () => {
               <div className="space-y-4 flex-1 flex flex-col">
                 <div className="space-y-1 pb-1">
                   <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                    Demander un devis gratuit
+                    Envoyer une demande
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500">
-                    Décrivez votre besoin en quelques secondes — réponse rapide à tout moment, même en urgence.
+                    Décrivez votre besoin en quelques secondes — réponse rapide à tout moment.
                   </p>
                 </div>
 
@@ -238,7 +237,7 @@ export const ContactSection: React.FC = () => {
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
-                    <span>Devis sur WhatsApp</span>
+                    <span>Envoyer sur WhatsApp</span>
                   </button>
 
                   <button
@@ -246,11 +245,11 @@ export const ContactSection: React.FC = () => {
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>Demander par Email</span>
+                    <span>Envoyer par Email</span>
                   </button>
                 </div>
                 <p className="text-[11px] text-center text-slate-500">
-                  Devis sans engagement · Disponible à tout moment, même pour les urgences 24h/24 &amp; 7j/7
+                  Sans engagement · Disponible 24h/24 &amp; 7j/7, urgences incluses
                 </p>
               </div>
             </form>
