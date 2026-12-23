@@ -1,14 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Phone, ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { COMPANY_INFO, heroBg } from '../data/petroplusData';
-import { getWhatsAppUrl, getDirectMailtoUrl } from '../utils/communication';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { getDirectMailtoUrl } from '../utils/communication';
 
 export const Hero: React.FC = () => {
-  const quickWaUrl = getWhatsAppUrl(
-    'Bonjour PETROPLUS, je souhaite commander une livraison de carburant.'
-  );
   const quickMailto = getDirectMailtoUrl(
     'Demande de livraison - PETROPLUS',
     "Bonjour PETROPLUS,\n\nJe souhaite passer une commande de carburant.\n\nProduit :\nVolume estimé :\nLieu de livraison :\nTéléphone :\n\nMerci."
@@ -41,32 +37,8 @@ export const Hero: React.FC = () => {
               <strong className="font-semibold text-slate-900">partout au Maroc</strong>.
             </p>
 
-            {/* Primary Actions */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
-              <a
-                href={quickWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold shadow-sm transition-all"
-              >
-                <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                <span className="sm:hidden">WhatsApp</span>
-                <span className="hidden sm:inline">Commander sur WhatsApp</span>
-                <ArrowUpRight className="w-4 h-4 opacity-80 hidden sm:inline" />
-              </a>
-
-              <a
-                href={`tel:${COMPANY_INFO.phones.primaryRaw}`}
-                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-900 text-sm font-semibold tabular-nums shadow-2xs transition-colors"
-              >
-                <Phone className="w-4 h-4 text-amber-600 shrink-0" />
-                <span className="sm:hidden">Appeler</span>
-                <span className="hidden sm:inline">{COMPANY_INFO.phones.primary}</span>
-              </a>
-            </div>
-
-            {/* Clean Inline Metadata (desktop/tablet) */}
-            <div className="hidden sm:flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-slate-500">
+            {/* Clean Inline Metadata */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-slate-500">
               <a
                 href={quickMailto}
                 className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-slate-950 transition-colors"
