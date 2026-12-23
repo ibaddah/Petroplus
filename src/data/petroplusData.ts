@@ -152,10 +152,10 @@ export const SECTORS_DATA: SectorDetail[] = [
     icon: "Building2",
     image: sectorHotels,
     badge: "Discrétion & Continuité",
-    coverageNote: "Accès 2T en zone urbaine et tout le Maroc (6T+)",
+    coverageNote: "Livraison directe adaptée à votre établissement",
     description: "Alimentation continue des cuves de chaudière (chauffage chambres & piscines) et des générateurs de secours avec horaires décalés pour préserver le confort des clients.",
     keyBenefits: [
-      "Accès aux ruelles et entrées étroites avec le camion 2T",
+      "Livraison adaptée aux entrées et accès de votre établissement",
       "Carburant de qualité préservant vos brûleurs",
       "Livraisons le matin tôt ou de nuit"
     ],
@@ -168,10 +168,10 @@ export const SECTORS_DATA: SectorDetail[] = [
     icon: "Factory",
     image: sectorUsines,
     badge: "Tout le Maroc",
-    coverageNote: "Livraison dans tout le Maroc (6T, 15T, 33T)",
+    coverageNote: "Livraison directe dans tout le Maroc",
     description: "Fourniture de Gasoil et Fioul industriel sous contrat régulier ou commande ponctuelle pour usines, minoteries et centrales thermiques avec dépotage certifié.",
     keyBenefits: [
-      "Livraisons gros volumes en 15T et 33T",
+      "Livraisons régulières ou ponctuelles selon vos besoins",
       "Bons de livraison avec volumétrie étalonnée",
       "Conditions tarifaires B2B au volume"
     ],
@@ -200,7 +200,7 @@ export const SECTORS_DATA: SectorDetail[] = [
     icon: "Truck",
     image: sectorFlottes,
     badge: "B2B Professionnel",
-    coverageNote: "Tout le Maroc pour cuves 6T+",
+    coverageNote: "Livraison directe dans tout le Maroc",
     description: "Approvisionnement de vos cuves privatives de dépôt pour alimenter flottes de camions, autocars touristiques et véhicules utilitaires.",
     keyBenefits: [
       "Tarification professionnelle au litre",
@@ -217,9 +217,9 @@ export const SECTORS_DATA: SectorDetail[] = [
     image: sectorDomicile,
     badge: "Proximité 2T",
     coverageNote: "Livraison résidentielle directe en citerne compacte",
-    description: "Remplissage propre et soigné de votre cuve de Gasoil pour le chauffage de votre villa ou domaine privé. Le camion 2T passe aisément les allées et portails résidentiels.",
+    description: "Remplissage propre et soigné de votre cuve de Gasoil pour le chauffage de votre villa ou domaine privé, directement à votre domicile.",
     keyBenefits: [
-      "Citerne 2 Tonnes compacte sans dégât aux allées",
+      "Livraison adaptée aux allées et portails résidentiels",
       "Flexible long de 40 mètres",
       "Paiement simple à la livraison"
     ],

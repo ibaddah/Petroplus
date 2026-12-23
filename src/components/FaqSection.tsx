@@ -24,7 +24,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Quelles capacités de citernes sont disponibles ?',
     answer:
-      'Notre flotte couvre quatre capacités : 2T (2 000 Litres) pour les accès étroits et zones urbaines, 6T (6 000 Litres), 15T (15 000 Litres) et 33T (33 000 Litres) pour le ravitaillement en vrac.',
+      'Notre flotte dispose de quatre capacités : 2T (2 000 Litres), 6T (6 000 Litres), 15T (15 000 Litres) et 33T (33 000 Litres), adaptées selon votre livraison.',
   },
   {
     question: 'À qui s’adresse votre service de livraison de carburant ?',

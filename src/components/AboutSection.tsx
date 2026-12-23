@@ -61,8 +61,7 @@ export const AboutSection: React.FC = () => {
                 De la résidence privée au site industriel
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Livraison urbaine 2T pour les accès étroits et ravitaillement vrac 6T, 15T et 33T
-                partout au Maroc.
+                Livraison directe adaptée à votre besoin et à votre accès partout au Maroc.
               </p>
             </div>
           </div>
@@ -98,17 +97,13 @@ export const AboutSection: React.FC = () => {
             </div>
             <div className="space-y-3">
               <p>
-                Pour s&apos;adapter à chaque configuration de site et à chaque volume, notre flotte
-                couvre quatre capacités de citernes :{' '}
-                <strong className="font-semibold text-slate-900">2 000 L (2T)</strong> pour les
-                accès étroits, zones urbaines et livraisons à domicile,{' '}
-                <strong className="font-semibold text-slate-900">6 000 L (6T)</strong> pour les PME
-                et établissements hôteliers,{' '}
-                <strong className="font-semibold text-slate-900">15 000 L (15T)</strong> pour les
-                usines et chantiers, et{' '}
-                <strong className="font-semibold text-slate-900">33 000 L (33T)</strong> pour le
-                transport en grand vrac. Chaque camion est équipé de volucompteurs étalonnés et
-                d&apos;un bon de dépotage remis à la livraison.
+                Pour s&apos;adapter à chaque livraison, notre flotte dispose de quatre capacités de
+                citernes : <strong className="font-semibold text-slate-900">2 000 L (2T)</strong>,{' '}
+                <strong className="font-semibold text-slate-900">6 000 L (6T)</strong>,{' '}
+                <strong className="font-semibold text-slate-900">15 000 L (15T)</strong> et{' '}
+                <strong className="font-semibold text-slate-900">33 000 L (33T)</strong>. Chaque
+                camion est équipé de volucompteurs étalonnés et d&apos;un bon de dépotage remis à la
+                livraison.
               </p>
               <p>
                 Nos clients comprennent les entreprises, hôtels et riads, chantiers BTP, unités
@@ -180,9 +175,9 @@ export const AboutSection: React.FC = () => {
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
               PETROPLUS livre aussi les particuliers : <strong className="font-semibold text-slate-900">villas</strong>,{' '}
               <strong className="font-semibold text-slate-900">riads</strong> et{' '}
-              <strong className="font-semibold text-slate-900">résidences</strong>. Notre citerne
-              compacte 2T (2 000 L) avec flexible de 40 m accède aux allées étroites et portails
-              résidentiels pour le remplissage de vos cuves de chauffage ou groupes électrogènes.
+              <strong className="font-semibold text-slate-900">résidences</strong>. Nous assurons
+              le remplissage direct de vos cuves de chauffage ou groupes électrogènes selon vos
+              besoins et votre adresse.
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
@@ -190,7 +185,7 @@ export const AboutSection: React.FC = () => {
               href="/livraison-gasoil-domicile.html"
               className="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors"
             >
-              Livraison à domicile (2T)
+              Livraison à domicile
             </a>
             <a
               href="https://wa.me/212773800463?text=Bonjour%20PETROPLUS%2C%20je%20souhaite%20un%20devis%20pour%20une%20livraison%20de%20gasoil%20%C3%A0%20domicile."

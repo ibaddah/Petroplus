@@ -65,7 +65,7 @@ export const SectorsSection: React.FC = () => {
 
                   <div className="p-6 space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs font-semibold">
-                      <span className="text-amber-700">{sector.recommendedTruck}</span>
+                      <span className="text-amber-700">Livraison directe</span>
                       <span className="text-slate-400">{sector.badge}</span>
                     </div>
                     <h3 className="text-lg font-bold text-slate-900">{sector.title}</h3>
