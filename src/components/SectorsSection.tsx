@@ -31,14 +31,14 @@ const SECTOR_LINKS: Record<string, { href: string; label: string }> = {
 
 export const SectorsSection: React.FC = () => {
   return (
-    <section id="secteurs" className="py-6 lg:py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <section id="secteurs" className="pt-2 pb-6 lg:pt-3 lg:pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
               Secteurs d&apos;Activité
             </p>
-            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 tracking-[-0.025em] mt-1">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-[-0.025em] mt-0.5">
               Des solutions par métier
             </h2>
           </div>

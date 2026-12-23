@@ -15,25 +15,25 @@ export const Hero: React.FC = () => {
   );
 
   return (
-    <section className="pt-6 pb-8 sm:pt-8 sm:pb-10 lg:pt-10 lg:pb-10">
+    <section className="pt-4 pb-4 sm:pt-5 sm:pb-5 lg:pt-5 lg:pb-4">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left 7 Cols: Editorial Display Typography */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-center">
+          {/* Left Col: Editorial Display Typography */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="lg:col-span-6 space-y-6"
+            className="lg:col-span-6 space-y-4"
           >
-            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500">
               Distribution Nationale · Depuis 2021 · +20 ans d&apos;expertise
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[3.05rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.08]">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.06]">
               Distribution de carburant au Maroc
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-xl">
               Basé à Marrakech, PETROPLUS est votre partenaire de confiance pour la distribution de
               carburant au Maroc. Nous approvisionnons les professionnels (entreprises, chantiers
               BTP, hôtels, usines, cliniques, flottes de transport et stations) en{' '}
@@ -44,12 +44,12 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* Primary Actions */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-0.5">
               <a
                 href={quickWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold shadow-sm transition-all"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>Commander sur WhatsApp</span>
@@ -58,7 +58,7 @@ export const Hero: React.FC = () => {
 
               <a
                 href={`tel:${COMPANY_INFO.phones.primaryRaw}`}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-900 text-sm font-semibold tabular-nums shadow-2xs transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-900 text-sm font-semibold tabular-nums shadow-2xs transition-colors"
               >
                 <Phone className="w-4 h-4 text-amber-600" />
                 <span>{COMPANY_INFO.phones.primary}</span>
@@ -66,7 +66,7 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Clean Inline Metadata */}
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-500">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-slate-500">
               <a
                 href={quickMailto}
                 className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-slate-950 transition-colors"
@@ -86,10 +86,10 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut', delay: 0.06 }}
-            className="lg:col-span-6 space-y-3"
+            className="lg:col-span-6 space-y-2.5"
           >
-            <div className="rounded-[26px] bg-white p-2 border border-slate-200/75 shadow-[0_18px_45px_-24px_rgba(15,23,42,0.16)]">
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-slate-100">
+            <div className="rounded-[24px] bg-white p-1.5 border border-slate-200/75 shadow-[0_18px_45px_-24px_rgba(15,23,42,0.16)]">
+              <div className="aspect-[16/9] lg:aspect-[2/1] w-full overflow-hidden rounded-[18px] bg-slate-100">
                 <img
                   src={heroBg}
                   alt="Flotte de camions-citernes PETROPLUS pour le transport et la distribution de carburants au Maroc"
@@ -100,27 +100,27 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-white border border-slate-200/75 p-4 sm:p-5">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-2xl bg-white border border-slate-200/75 px-4 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-amber-700">
                   Proximité · Accès Étroits
                 </div>
-                <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 tabular-nums">
+                <div className="text-base sm:text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
                   Citerne 2T · 2 000 L
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5">
+                <div className="text-[11px] text-slate-500">
                   Villas, établissements &amp; accès étroits
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white border border-slate-200/75 p-4 sm:p-5">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+              <div className="rounded-2xl bg-white border border-slate-200/75 px-4 py-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
                   National · Grand Vrac
                 </div>
-                <div className="text-lg sm:text-xl font-bold text-slate-900 mt-1 tabular-nums">
+                <div className="text-base sm:text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
                   6T · 15T · 33T
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5">
+                <div className="text-[11px] text-slate-500">
                   Usines, BTP, hôtels &amp; stations
                 </div>
               </div>
