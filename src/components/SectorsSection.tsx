@@ -4,28 +4,28 @@ import { SECTORS_DATA } from '../data/petroplusData';
 
 const SECTOR_LINKS: Record<string, { href: string; label: string }> = {
   hotels: {
-    href: '/approvisionnement-groupes-electrogenes.html',
-    label: 'Approvisionnement hôtels & groupes électrogènes',
+    href: '/carburant-hotels-riads.html',
+    label: 'Livraison carburant hôtels et riads',
   },
   usines: {
-    href: '/livraison-gasoil-maroc.html',
-    label: 'Livraison de gasoil en vrac',
+    href: '/carburant-usines-industries.html',
+    label: 'Carburant et fioul pour usines et industries',
   },
   btp: {
     href: '/carburant-btp-chantiers.html',
     label: 'Livraison de carburant chantier',
   },
   flottes: {
-    href: '/livraison-gasoil-maroc.html',
-    label: 'Fournisseur de carburant pour entreprises',
+    href: '/carburant-flottes-entreprises.html',
+    label: 'Approvisionnement parc auto et flottes',
   },
   domicile: {
-    href: '/transport-citerne-hydrocarbures.html',
-    label: 'Citerne compacte 2T',
+    href: '/livraison-gasoil-domicile.html',
+    label: 'Livraison de gasoil à domicile pour particuliers',
   },
   urgence: {
     href: '/approvisionnement-groupes-electrogenes.html',
-    label: 'Urgence groupes électrogènes',
+    label: 'Approvisionnement groupes électrogènes',
   },
 };
 

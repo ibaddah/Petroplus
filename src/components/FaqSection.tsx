@@ -13,6 +13,10 @@ const FAQ_ITEMS: FaqItem[] = [
       'PETROPLUS, aussi écrit Petro Plus (PETROPLUS SARL), est une société marocaine fondée en 2021 et basée à Marrakech (Bd Allal Fassi, Marstane Amerchich), spécialisée dans la distribution de carburant et le transport de produits pétroliers.',
   },
   {
+    question: 'Livrez-vous les particuliers ?',
+    answer: 'Oui, PETROPLUS livre les particuliers comme les entreprises.',
+  },
+  {
     question: 'Quels carburants distribuez-vous au Maroc ?',
     answer:
       'PETROPLUS assure la distribution directe de Gasoil 10, Sans Plomb 95 et Fioul, ainsi que la gestion technique et l’exploitation de stations-service au Maroc.',

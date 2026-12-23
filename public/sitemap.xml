@@ -9,7 +9,7 @@
     <image:image>
       <image:loc>https://petroplus.ma/og-image.jpg</image:loc>
       <image:title>PETROPLUS Maroc — Flotte de citernes pour la distribution de gasoil et carburant</image:title>
-      <image:caption>Transport et distribution de gasoil et carburant au Maroc en citernes 2T, 6T, 15T et 33T.</image:caption>
+      <image:caption>Transport et distribution de gasoil et carburant au Maroc aux particuliers et aux entreprises en citernes 2T, 6T, 15T et 33T.</image:caption>
     </image:image>
   </url>
   <url>
@@ -17,6 +17,12 @@
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://petroplus.ma/livraison-gasoil-domicile.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://petroplus.ma/livraison-gasoil-maroc.html</loc>
@@ -31,7 +37,25 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://petroplus.ma/carburant-hotels-riads.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://petroplus.ma/approvisionnement-groupes-electrogenes.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://petroplus.ma/carburant-flottes-entreprises.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://petroplus.ma/carburant-usines-industries.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

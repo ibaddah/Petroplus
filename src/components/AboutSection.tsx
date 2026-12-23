@@ -75,13 +75,15 @@ export const AboutSection: React.FC = () => {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
             <div className="space-y-3">
-              <p>
+            <p>
                 <strong className="font-semibold text-slate-900">PETROPLUS</strong>, aussi écrit{' '}
                 <strong className="font-semibold text-slate-900">Petro Plus</strong> (PETROPLUS
                 SARL), est une société marocaine spécialisée dans la distribution de carburant et le
                 transport de produits pétroliers. Installée à Marrakech, au Bd Allal Fassi, Marstane
-                Amerchich, notre entreprise met son savoir-faire au service des professionnels et des
-                particuliers ayant besoin d&apos;un approvisionnement fiable et régulier.
+                Amerchich, notre entreprise sert aussi bien les{' '}
+                <strong className="font-semibold text-slate-900">particuliers</strong> que les{' '}
+                <strong className="font-semibold text-slate-900">entreprises</strong> ayant besoin
+                d&apos;un approvisionnement fiable et régulier.
               </p>
               <p>
                 Nous assurons la livraison directe de trois principaux produits pétroliers : le{' '}
@@ -160,6 +162,44 @@ export const AboutSection: React.FC = () => {
                 volume, du lieu de dépotage et des disponibilités de nos camions.
               </p>
             </div>
+          </div>
+        </article>
+
+        {/* Particuliers Dedicated Bento Section */}
+        <article
+          id="particuliers"
+          className="mt-5 rounded-[28px] bg-white border border-slate-200/75 p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+        >
+          <div className="lg:col-span-8 space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-700">
+              Particuliers &amp; Résidences
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-[-0.025em]">
+              Livraison de carburant pour les particuliers
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+              PETROPLUS livre aussi les particuliers : <strong className="font-semibold text-slate-900">villas</strong>,{' '}
+              <strong className="font-semibold text-slate-900">riads</strong> et{' '}
+              <strong className="font-semibold text-slate-900">résidences</strong>. Notre citerne
+              compacte 2T (2 000 L) avec flexible de 40 m accède aux allées étroites et portails
+              résidentiels pour le remplissage de vos cuves de chauffage ou groupes électrogènes.
+            </p>
+          </div>
+          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+            <a
+              href="/livraison-gasoil-domicile.html"
+              className="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors"
+            >
+              Livraison à domicile (2T)
+            </a>
+            <a
+              href="https://wa.me/212773800463?text=Bonjour%20PETROPLUS%2C%20je%20souhaite%20un%20devis%20pour%20une%20livraison%20de%20gasoil%20%C3%A0%20domicile."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-[#16a34a] hover:bg-[#15803d] text-white text-sm font-semibold transition-colors"
+            >
+              Devis par WhatsApp
+            </a>
           </div>
         </article>
       </div>

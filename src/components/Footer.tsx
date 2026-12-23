@@ -46,17 +46,29 @@ export const Footer: React.FC = () => {
           <a href="/a-propos.html" className="hover:text-slate-900 transition-colors">
             À propos
           </a>
+          <a href="/livraison-gasoil-domicile.html" className="hover:text-slate-900 transition-colors">
+            Livraison à domicile
+          </a>
           <a href="/livraison-gasoil-maroc.html" className="hover:text-slate-900 transition-colors">
-            Livraison Gasoil au Maroc
+            Livraison Gasoil en vrac
           </a>
           <a href="/carburant-btp-chantiers.html" className="hover:text-slate-900 transition-colors">
             Carburant BTP &amp; Chantiers
+          </a>
+          <a href="/carburant-hotels-riads.html" className="hover:text-slate-900 transition-colors">
+            Hôtels &amp; Riads
           </a>
           <a
             href="/approvisionnement-groupes-electrogenes.html"
             className="hover:text-slate-900 transition-colors"
           >
-            Groupes Électrogènes &amp; Hôtels
+            Groupes Électrogènes
+          </a>
+          <a href="/carburant-flottes-entreprises.html" className="hover:text-slate-900 transition-colors">
+            Parcs auto &amp; Flottes
+          </a>
+          <a href="/carburant-usines-industries.html" className="hover:text-slate-900 transition-colors">
+            Usines &amp; Industries
           </a>
           <a
             href="/transport-citerne-hydrocarbures.html"
