@@ -67,6 +67,101 @@ export const AboutSection: React.FC = () => {
             </div>
           </div>
         </div>
+
+        {/* Editorial Overview Card (300–400 words) */}
+        <article className="mt-5 rounded-[28px] bg-white border border-slate-200/75 p-8 sm:p-10 space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-[-0.02em]">
+            Distribution de gasoil et de carburant au Maroc avec PETROPLUS
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+            <div className="space-y-3">
+              <p>
+                <strong className="font-semibold text-slate-900">PETROPLUS</strong>, aussi écrit{' '}
+                <strong className="font-semibold text-slate-900">Petro Plus</strong> (PETROPLUS
+                SARL), est une société marocaine spécialisée dans la distribution de carburant et le
+                transport de produits pétroliers. Installée à Marrakech, au Bd Allal Fassi, Marstane
+                Amerchich, notre entreprise met son savoir-faire au service des professionnels et des
+                particuliers ayant besoin d&apos;un approvisionnement fiable et régulier.
+              </p>
+              <p>
+                Nous assurons la livraison directe de trois principaux produits pétroliers : le{' '}
+                <strong className="font-semibold text-slate-900">Gasoil 10</strong> destiné aux
+                véhicules, engins de chantier, groupes électrogènes et cuves privatives, le{' '}
+                <strong className="font-semibold text-slate-900">Sans Plomb 95</strong> pour les
+                besoins en essence, ainsi que le{' '}
+                <strong className="font-semibold text-slate-900">Fioul</strong> utilisé pour les
+                chaudières et installations thermiques. PETROPLUS accompagne également
+                l&apos;exploitation technique de stations-service.
+              </p>
+            </div>
+            <div className="space-y-3">
+              <p>
+                Pour s&apos;adapter à chaque configuration de site et à chaque volume, notre flotte
+                couvre quatre capacités de citernes :{' '}
+                <strong className="font-semibold text-slate-900">2 000 L (2T)</strong> pour les
+                accès étroits, zones urbaines et livraisons à domicile,{' '}
+                <strong className="font-semibold text-slate-900">6 000 L (6T)</strong> pour les PME
+                et établissements hôteliers,{' '}
+                <strong className="font-semibold text-slate-900">15 000 L (15T)</strong> pour les
+                usines et chantiers, et{' '}
+                <strong className="font-semibold text-slate-900">33 000 L (33T)</strong> pour le
+                transport en grand vrac. Chaque camion est équipé de volucompteurs étalonnés et
+                d&apos;un bon de dépotage remis à la livraison.
+              </p>
+              <p>
+                Nos clients comprennent les entreprises, hôtels et riads, chantiers BTP, unités
+                industrielles, parcs automobiles, stations-service ainsi que les villas et domiciles
+                privés. Pour demander un devis ou planifier une livraison, il suffit de nous
+                contacter directement par WhatsApp au{' '}
+                <strong className="font-semibold text-slate-900">+212 7 73 80 04 63</strong>, par
+                téléphone au{' '}
+                <strong className="font-semibold text-slate-900">+212 6 14 70 43 56</strong> ou par
+                email à{' '}
+                <strong className="font-semibold text-slate-900">contact@petroplus.ma</strong>.
+                Retrouvez plus de détails sur notre page{' '}
+                <a
+                  href="/a-propos.html"
+                  className="font-semibold text-slate-900 underline underline-offset-4 hover:text-[#16a34a]"
+                >
+                  À propos de PETROPLUS
+                </a>
+                .
+              </p>
+              <p>
+                Découvrez également nos pages dédiées selon votre activité :{' '}
+                <a
+                  href="/livraison-gasoil-maroc.html"
+                  className="font-semibold text-slate-900 underline underline-offset-4 hover:text-[#16a34a]"
+                >
+                  livraison de gasoil en vrac
+                </a>
+                ,{' '}
+                <a
+                  href="/carburant-btp-chantiers.html"
+                  className="font-semibold text-slate-900 underline underline-offset-4 hover:text-[#16a34a]"
+                >
+                  approvisionnement pour chantiers BTP
+                </a>
+                ,{' '}
+                <a
+                  href="/approvisionnement-groupes-electrogenes.html"
+                  className="font-semibold text-slate-900 underline underline-offset-4 hover:text-[#16a34a]"
+                >
+                  groupes électrogènes et hôtels
+                </a>{' '}
+                et{' '}
+                <a
+                  href="/transport-citerne-hydrocarbures.html"
+                  className="font-semibold text-slate-900 underline underline-offset-4 hover:text-[#16a34a]"
+                >
+                  transport par citerne
+                </a>
+                . Chaque demande est traitée directement par notre équipe avec confirmation du
+                volume, du lieu de dépotage et des disponibilités de nos camions.
+              </p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
   );

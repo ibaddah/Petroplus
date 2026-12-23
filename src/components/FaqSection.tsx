@@ -8,34 +8,34 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
+    question: 'Qui est Petro Plus au Maroc ?',
+    answer:
+      'PETROPLUS, aussi écrit Petro Plus (PETROPLUS SARL), est une société marocaine fondée en 2021 et basée à Marrakech (Bd Allal Fassi, Marstane Amerchich), spécialisée dans la distribution de carburant et le transport de produits pétroliers.',
+  },
+  {
     question: 'Quels carburants distribuez-vous au Maroc ?',
     answer:
-      'PETROPLUS assure la distribution directe de Gasoil 10, Sans Plomb 95 et Fioul industriel, ainsi que la gestion technique et l’exploitation de stations-service au Maroc.',
+      'PETROPLUS assure la distribution directe de Gasoil 10, Sans Plomb 95 et Fioul, ainsi que la gestion technique et l’exploitation de stations-service au Maroc.',
   },
   {
     question: 'Quelles capacités de citernes sont disponibles ?',
     answer:
-      'Notre flotte couvre quatre capacités certifiées : 2T (2 000 Litres) pour les accès étroits et zones urbaines, 6T (6 000 Litres), 15T (15 000 Litres) et 33T (33 000 Litres) pour le ravitaillement national en vrac.',
+      'Notre flotte couvre quatre capacités : 2T (2 000 Litres) pour les accès étroits et zones urbaines, 6T (6 000 Litres), 15T (15 000 Litres) et 33T (33 000 Litres) pour le ravitaillement en vrac.',
   },
   {
     question: 'À qui s’adresse votre service de livraison de carburant ?',
     answer:
-      'Nous livrons les usines, unités industrielles, hôtels et établissements touristiques, chantiers BTP et engins, flottes d’entreprises, stations-service ainsi que les résidences privées.',
+      'Nous livrons les entreprises, usines, hôtels et riads, chantiers BTP, parcs auto, stations-service ainsi que les domiciles et villas.',
   },
   {
-    question: 'Comment garantissez-vous l’exactitude des volumes livrés ?',
+    question: 'Comment sont mesurés les volumes livrés ?',
     answer:
-      'Chaque camion-citerne est équipé de volucompteurs étalonnés et conformes aux normes ADR et Métrologie Légale, avec remise systématique d’un bon officiel de dépotage à chaque livraison.',
-  },
-  {
-    question: 'Proposez-vous un service d’urgence pour groupes électrogènes ?',
-    answer:
-      'Oui, une équipe d’astreinte est disponible 24h/24 et 7j/7 pour les ravitaillements urgents de groupes électrogènes et sites critiques, avec intervention rapide sous 2 heures.',
+      'Chaque camion-citerne est équipé de volucompteurs étalonnés, avec remise d’un bon de livraison de dépotage à chaque passage.',
   },
   {
     question: 'Comment passer une commande chez PETROPLUS ?',
     answer:
-      'Vous pouvez commander directement par WhatsApp au +212 7 73 80 04 63, par téléphone au +212 6 14 70 43 56, par email à contact@petroplus.ma ou via le formulaire de commande sur cette page.',
+      'Vous pouvez demander un devis ou commander directement par WhatsApp au +212 7 73 80 04 63, par téléphone au +212 6 14 70 43 56, par email à contact@petroplus.ma ou via le formulaire de commande sur cette page.',
   },
 ];
 

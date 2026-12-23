@@ -40,9 +40,12 @@ export const Footer: React.FC = () => {
         </div>
 
         <nav
-          aria-label="Services PETROPLUS"
+          aria-label="Pages PETROPLUS"
           className="pt-4 border-t border-slate-200/70 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500"
         >
+          <a href="/a-propos.html" className="hover:text-slate-900 transition-colors">
+            À propos
+          </a>
           <a href="/livraison-gasoil-maroc.html" className="hover:text-slate-900 transition-colors">
             Livraison Gasoil au Maroc
           </a>

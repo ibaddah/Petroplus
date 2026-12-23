@@ -30,14 +30,16 @@ export const Hero: React.FC = () => {
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-[3.05rem] font-bold text-slate-900 tracking-[-0.03em] leading-[1.08]">
-              Distribution de carburant et de produits pétroliers au Maroc
+              PETROPLUS, distribution de gasoil et de carburant au Maroc
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Livraison certifiée en <strong className="font-semibold text-slate-900">Gasoil 10</strong>,{' '}
-              <strong className="font-semibold text-slate-900">Sans Plomb</strong> et{' '}
-              <strong className="font-semibold text-slate-900">Fioul</strong> — de 2 000 L en zone
-              urbaine à 33 000 L en grand vrac.
+              PETROPLUS, aussi écrit Petro Plus, est une société marocaine de distribution de
+              carburant basée à Marrakech. Livraison en{' '}
+              <strong className="font-semibold text-slate-900">Gasoil 10</strong>,{' '}
+              <strong className="font-semibold text-slate-900">Sans Plomb 95</strong> et{' '}
+              <strong className="font-semibold text-slate-900">Fioul</strong> — de 2 000 L à
+              33 000 L.
             </p>
 
             {/* Primary Actions */}

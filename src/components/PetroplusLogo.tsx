@@ -13,7 +13,7 @@ export const PetroplusLogo: React.FC<LogoProps> = ({
   return (
     <img
       src={logoImg}
-      alt="PETROPLUS - Distribution de carburant"
+      alt="PETROPLUS Maroc"
       width={220}
       height={100}
       className={`object-contain select-none ${
