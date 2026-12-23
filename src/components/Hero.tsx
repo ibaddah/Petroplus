@@ -39,7 +39,7 @@ export const Hero: React.FC = () => {
               </p>
             </div>
 
-            <div className="space-y-3">
+            <div className="hidden sm:block space-y-3">
               {/* Compact 3-Metric Bento Strip */}
               <div className="grid grid-cols-3 gap-2.5">
                 <div className="rounded-2xl bg-white border border-slate-200/75 px-3.5 py-3">
@@ -93,7 +93,7 @@ export const Hero: React.FC = () => {
             className="lg:col-span-6 flex"
           >
             <div className="w-full rounded-[24px] bg-white p-1.5 border border-slate-200/75 shadow-[0_18px_45px_-24px_rgba(15,23,42,0.16)] flex">
-              <div className="w-full aspect-[16/9] lg:aspect-auto lg:min-h-[320px] overflow-hidden rounded-[18px] bg-slate-100">
+              <div className="w-full aspect-[21/10] sm:aspect-[16/9] lg:aspect-auto lg:min-h-[320px] overflow-hidden rounded-[18px] bg-slate-100">
                 <img
                   src={heroBg}
                   alt="Flotte de camions-citernes PETROPLUS pour le transport et la distribution de carburants partout au Maroc"
