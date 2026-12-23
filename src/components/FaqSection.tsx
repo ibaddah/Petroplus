@@ -10,7 +10,12 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Quels carburants distribue PETROPLUS au Maroc ?',
     answer:
-      'Nous distribuons du Gasoil 10 ppm, du Sans Plomb 95 et du Fioul pour les installations industrielles, chaudières, flottes et chantiers.',
+      "Nous distribuons du Gasoil 10 ppm, du Sans Plomb 95 et du Fioul pour les installations industrielles, chaudières, flottes et chantiers, avec livraison directe depuis le dépôt de Jorf Lasfar jusqu'à votre site.",
+  },
+  {
+    question: 'Quel est le délai de livraison ?',
+    answer:
+      'Les délais dépendent de la disponibilité et de la zone de livraison, avec une livraison assurée sous 48 heures maximum.',
   },
   {
     question: 'Quelles sont vos capacités de livraison ?',
